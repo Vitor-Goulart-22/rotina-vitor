@@ -1,0 +1,22 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Dependências e builds
+node_modules/
+dist/
+server/public/
+
+# Banco SQLite e backups
+data/
+backups/
+*.db
+*.db-wal
+*.db-shm
+
+# Sistema / editores
+.DS_Store
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: #0a0a0b;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+input, textarea, select, button { font: inherit; }
+/* Evita zoom automático do iOS ao focar inputs */
+input, textarea, select { font-size: 16px; }
+@media (min-width: 768px) { input, textarea, select { font-size: 14px; } }
+
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.pt-safe { padding-top: env(safe-area-inset-top); }
+
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.animate-pop { animation: pop 220ms ease-out; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fade-up 180ms ease-out; }
+
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.8); }

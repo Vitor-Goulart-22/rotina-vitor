@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    image: rotina-vitor:latest
+    container_name: rotina-vitor
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: America/Campo_Grande
+      APP_TZ: America/Campo_Grande
+      PORT: 3005
+    ports:
+      - "3005:3005"
+    volumes:
+      - ./data:/app/data
