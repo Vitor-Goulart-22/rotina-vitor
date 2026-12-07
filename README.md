@@ -76,16 +76,29 @@ O `docker-compose.yml` **não** tem Nginx, Traefik, Caddy nem Certbot. Aponte o 
 
 ## 4. Backup
 
-O banco inteiro é um arquivo. Backup consistente com o app rodando:
+O script `scripts/backup.sh` copia o banco usando a API de backup do SQLite. A cópia sai consistente mesmo com o app rodando. Depois o script confere a integridade, comprime em `backups/rotina-AAAA-MM-DD-HHMM.db.gz` e apaga cópias com mais de 30 dias (ajuste com `KEEP_DAYS`).
+
+Rodar manualmente:
+
+```bash
+/root/rotina-vitor/scripts/backup.sh
+```
+
+Agendar todo dia às 03:30 de Campo Grande (a VM está em UTC). Rode `crontab -e` e adicione:
+
+```
+30 7 * * * /root/rotina-vitor/scripts/backup.sh >> /root/rotina-vitor/backups/backup.log 2>&1
+```
+
+Restaurar:
 
 ```bash
 cd /root/rotina-vitor
-mkdir -p backups
-docker compose exec -T app node -e "require('better-sqlite3')('/app/data/rotina.db').backup('/app/data/backup.db').then(()=>console.log('ok'))"
-mv data/backup.db "backups/rotina-$(date +%F-%H%M).db"
+docker compose down
+rm -f data/rotina.db-wal data/rotina.db-shm
+gunzip -c backups/rotina-AAAA-MM-DD-HHMM.db.gz > data/rotina.db
+docker compose up -d
 ```
-
-Para restaurar: `docker compose down`, copie o arquivo para `data/rotina.db` e rode `docker compose up -d`.
 
 ## 5. Instalar no celular (PWA)
 
